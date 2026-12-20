@@ -1,12 +1,17 @@
-import { shallowMount } from '@vue/test-utils'
-import HelloWorld from '@/components/HelloWorld.vue'
+import { mount } from '@vue/test-utils'
+import Runner from '@/Runner'
 
-describe('HelloWorld.vue', () => {
-  it('renders props.msg when passed', () => {
-    const msg = 'new message'
-    const wrapper = shallowMount(HelloWorld, {
-      propsData: { msg }
+describe('Runner', () => {
+  it('renders the supplied Vue component', () => {
+    const wrapper = mount(Runner, {
+      propsData: {
+        code: `
+          <template><p>{{ message }}</p></template>
+          <script>export default { data: () => ({ message: 'Hello Runner' }) }</script>
+        `
+      }
     })
-    expect(wrapper.text()).toMatch(msg)
+    expect(wrapper.text()).toBe('Hello Runner')
+    wrapper.destroy()
   })
 })

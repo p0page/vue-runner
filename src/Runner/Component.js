@@ -23,7 +23,6 @@ class Component {
 
   getScopeId () {
     if (this._scopeId === '') {
-      // eslint-disable-next-line no-plusplus
       this._scopeId = `data-s-${(scopeIndex++).toString(36)}${Date.now()}`
       this.template.getRootElt().setAttribute(this._scopeId, '')
     }

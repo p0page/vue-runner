@@ -1,12 +1,12 @@
 # vue-runner
 
-vue-runner 可以在浏览器中将 Vue 2 单文件组件源码编译并渲染为预览。传入包含 `<template>`、`<script>` 和可选 `<style>` 的字符串，即可渲染组件，并在修改源码后重新运行。
+vue-runner compiles and renders Vue 2 single-file components in the browser. Pass a source string with a `<template>`, a `<script>`, and an optional `<style>` block. Rerun the component after editing its source to refresh the preview.
 
-[在线体验](https://p0page.github.io/vue-runner/)
+[Live demo](https://p0page.github.io/vue-runner/)
 
-## 快速开始
+## Quick start
 
-使用 Node.js 24 运行当前仓库的示例。服务启动后，打开终端显示的本地地址。
+Use Node.js 24 to run the example. Open the local URL shown in the terminal after the development server starts.
 
 ```sh
 git clone https://github.com/p0page/vue-runner.git
@@ -15,17 +15,17 @@ npm ci
 npm run dev
 ```
 
-完整示例见 [`example/App.vue`](./example/App.vue)。
+See the complete example in [`example/App.vue`](./example/App.vue).
 
-## 组件用法
+## Usage
 
-在本仓库的 `example/` 目录中，可以从 `../src` 导入组件。下面的示例可以编辑源码并点击「运行」刷新预览。
+In the repository's `example/` directory, import the component from `../src`. Edit the source in the text area and click **Run** to refresh the preview.
 
 ```vue
 <template>
   <section>
     <textarea v-model="source" rows="6" />
-    <button type="button" @click="$refs.runner.run()">运行</button>
+    <button type="button" @click="$refs.runner.run()">Run</button>
     <runner ref="runner" :code="source" />
   </section>
 </template>
@@ -45,32 +45,32 @@ export default {
 </script>
 ```
 
-已发布的 npm 版本可用 `npm install another-vue-runner` 安装。本文的本地示例和构建命令适用于当前仓库源码。[npm 发行页](https://www.npmjs.com/package/another-vue-runner)
+Run `npm install another-vue-runner` to install the published package. The local example and build commands in this README use the current repository source. [View on npm](https://www.npmjs.com/package/another-vue-runner)
 
-接入 Vue 2 项目时，请使用包含模板编译器的 Vue 构建。Vite 接入配置见 [`vite.config.mjs`](./vite.config.mjs)。
+In your Vue 2 project, use the Vue build that includes the template compiler. See the Vite setup in [`vite.config.mjs`](./vite.config.mjs).
 
 ## API
 
-| 属性 | 默认值 | 用途 |
+| Prop | Default | Purpose |
 | --- | --- | --- |
-| `code` | `''` | 待运行的 Vue 2 单文件组件源码。挂载时请传入有效源码。 |
-| `context` | `{}` | 提供给组件脚本的变量，以对象键名作为变量名。 |
-| `mixin` | `{}` | 混入被渲染的组件。 |
-| `render-props` | `null` | 传给被渲染组件的属性。 |
+| `code` | `''` | Vue 2 single-file component source. Supply valid source when the runner mounts. |
+| `context` | `{}` | Variables available to the component script. Object keys become variable names. |
+| `mixin` | `{}` | Mixin applied to the rendered component. |
+| `render-props` | `null` | Attributes passed to the rendered component. |
 
-组件挂载时会渲染一次。修改 `code` 后，通过组件 `ref` 调用 `run()` 重新渲染。
+The runner renders the component when it mounts. After changing `code`, call `run()` on the runner's component `ref` to render it again.
 
-模板应有一个根节点，脚本用 `export default` 提供 Vue 2 组件选项。请仅运行可信源码，组件脚本以当前页面的权限执行。
+Use a single root element in the template and `export default` to supply Vue 2 component options in the script. Run only trusted source code. Component scripts execute with the permissions of the current page.
 
-## 构建与检查
+## Build and checks
 
-| 命令 | 用途 |
+| Command | Purpose |
 | --- | --- |
-| `npm run build` | 将 CommonJS 和 UMD 库文件输出到 `dist/`。 |
-| `npm run build:example` | 将示例网页输出到 `docs/`。 |
-| `npm run lint` | 检查源码。 |
-| `npm run test:unit` | 运行单元测试。 |
+| `npm run build` | Write the CommonJS and UMD library files to `dist/`. |
+| `npm run build:example` | Write the example site to `docs/`. |
+| `npm run lint` | Lint the source files. |
+| `npm run test:unit` | Run the unit tests. |
 
-## 许可证
+## License
 
 [MIT](./LICENSE)

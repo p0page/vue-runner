@@ -5,11 +5,7 @@
       </header>
       <main class="main">
         <div class="editor">
-          <codemirror
-            ref="editor"
-            v-model="code"
-            :options="options"
-          />
+          <textarea ref="source" />
         </div>
         <div class="divider" />
         <div class="runner">
@@ -23,15 +19,26 @@
 </template>
 
 <script>
-import { codemirror } from 'vue-codemirror-lite'
+import CodeMirror from 'codemirror'
+import 'codemirror/lib/codemirror.css'
 import 'codemirror/mode/vue/vue'
 import Runner from '../src'
 
 export default {
-  name: 'Example',
+  name: 'RunnerExample',
   components: {
-    codemirror,
     Runner
+  },
+  mounted () {
+    const source = this.$refs.source
+    source.value = this.code
+    this.codeEditor = CodeMirror.fromTextArea(source, this.options)
+    this.codeEditor.on('change', editor => {
+      this.code = editor.getValue()
+    })
+  },
+  beforeDestroy () {
+    this.codeEditor.toTextArea()
   },
   data () {
     return {

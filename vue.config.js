@@ -14,7 +14,7 @@ module.exports = {
       .end()
 
     if (process.env.IS_LIB) {
-      config.externals({ 'vue': 'vue' })
+      config.externals({ vue: 'vue' })
         .end()
     }
   },
